@@ -1,0 +1,381 @@
+# Azenta Automated Plate Seal Remover (XPeel) - EPICS database
+#
+# Macros:
+#   P     PV prefix, including separator      e.g. BL99I-EA-XPEEL-01:
+#   PORT  asyn port name                      e.g. XPEEL
+#   POLL  status poll scan (optional)         default "5 second"
+#   TPOLL tape/threshold poll scan (optional) default "10 second"
+#
+# Commands: write 1 to $(P)<CMD> (e.g. $(P)PEEL). $(P)BUSY is 1 from the
+# write until the device answers *ready. Use ca put-callback
+# (caput -c / pvput -w) to wait for completion.
+
+# ===========================================================================
+# Status / errors
+# ===========================================================================
+
+record(bi, "$(P)STAT:POLL") {
+    field(DESC, "Poll device status")
+    field(ZNAM, "OK")
+    field(DTYP, "stream")
+    field(INP,  "@xpeel.proto stat($(P)) $(PORT)")
+    field(SCAN, "$(POLL=5 second)")
+    field(PINI, "YES")
+}
+
+record(stringin, "$(P)VERSION") {
+    field(DESC, "Firmware version")
+    field(DTYP, "stream")
+    field(INP,  "@xpeel.proto version($(P)) $(PORT)")
+    field(PINI, "YES")
+}
+
+record(bi, "$(P)BUSY") {
+    field(DESC, "Command in progress")
+    field(ZNAM, "Idle")
+    field(ONAM, "Busy")
+    field(OSV,  "MINOR")
+    field(VAL,  "0")
+    field(PINI, "YES")
+}
+
+record(bo, "$(P)IDLE_") {
+    field(DESC, "Clear busy flag")
+    field(VAL,  "0")
+    field(OUT,  "$(P)BUSY PP")
+}
+
+# Error codes from the most recent *ready line.
+# Written by StreamDevice redirection.
+record(longin, "$(P)ERR1") { field(DESC, "Error code 1") }
+record(longin, "$(P)ERR2") { field(DESC, "Error code 2") }
+record(longin, "$(P)ERR3") {
+    field(DESC, "Error code 3")
+    field(FLNK, "$(P)ERR:UPDATE_")
+}
+
+# Update derived error records synchronously, so they are current by the
+# time a command's put-callback completes.
+record(fanout, "$(P)ERR:UPDATE_") {
+    field(LNK1, "$(P)ERR1:MSG")
+    field(LNK2, "$(P)ERR2:MSG")
+    field(LNK3, "$(P)ERR3:MSG")
+    field(LNK4, "$(P)FAULT")
+    field(LNK5, "$(P)TAPE:WARN")
+}
+
+# Human readable error text (mbbi raw value = error code)
+record(mbbi, "$(P)ERR1:MSG") {
+    field(DTYP, "Raw Soft Channel")
+    field(INP,  "$(P)ERR1 NPP MS")
+    field(ZRVL, "0")  field(ZRST, "OK")
+    field(ONVL, "1")  field(ONST, "Conveyor stalled")       field(ONSV, "MAJOR")
+    field(TWVL, "2")  field(TWST, "Elevator stalled")       field(TWSV, "MAJOR")
+    field(THVL, "3")  field(THST, "Take-up spool stalled")  field(THSV, "MAJOR")
+    field(FRVL, "4")  field(FRST, "Seal not removed")       field(FRSV, "MAJOR")
+    field(FVVL, "5")  field(FVST, "Illegal command")        field(FVSV, "MAJOR")
+    field(SXVL, "6")  field(SXST, "No plate found")         field(SXSV, "MAJOR")
+    field(SVVL, "7")  field(SVST, "Out of tape/tape broke") field(SVSV, "MAJOR")
+    field(EIVL, "8")  field(EIST, "Params not saved")       field(EISV, "MAJOR")
+    field(NIVL, "9")  field(NIST, "Stop pressed")           field(NISV, "MAJOR")
+    field(TEVL, "10") field(TEST, "Seal sensor fault")      field(TESV, "MAJOR")
+    field(ELVL, "20") field(ELST, "<30 seals on supply")    field(ELSV, "MINOR")
+    field(TVVL, "21") field(TVST, "<30 seals room take-up") field(TVSV, "MINOR")
+    field(TTVL, "51") field(TTST, "E-stop / cover open")    field(TTSV, "MAJOR")
+    field(FTVL, "52") field(FTST, "Circuit fault-rm power") field(FTSV, "MAJOR")
+    field(UNSV, "MAJOR")
+}
+
+record(mbbi, "$(P)ERR2:MSG") {
+    field(DTYP, "Raw Soft Channel")
+    field(INP,  "$(P)ERR2 NPP MS")
+    field(ZRVL, "0")  field(ZRST, "OK")
+    field(ONVL, "1")  field(ONST, "Conveyor stalled")       field(ONSV, "MAJOR")
+    field(TWVL, "2")  field(TWST, "Elevator stalled")       field(TWSV, "MAJOR")
+    field(THVL, "3")  field(THST, "Take-up spool stalled")  field(THSV, "MAJOR")
+    field(FRVL, "4")  field(FRST, "Seal not removed")       field(FRSV, "MAJOR")
+    field(FVVL, "5")  field(FVST, "Illegal command")        field(FVSV, "MAJOR")
+    field(SXVL, "6")  field(SXST, "No plate found")         field(SXSV, "MAJOR")
+    field(SVVL, "7")  field(SVST, "Out of tape/tape broke") field(SVSV, "MAJOR")
+    field(EIVL, "8")  field(EIST, "Params not saved")       field(EISV, "MAJOR")
+    field(NIVL, "9")  field(NIST, "Stop pressed")           field(NISV, "MAJOR")
+    field(TEVL, "10") field(TEST, "Seal sensor fault")      field(TESV, "MAJOR")
+    field(ELVL, "20") field(ELST, "<30 seals on supply")    field(ELSV, "MINOR")
+    field(TVVL, "21") field(TVST, "<30 seals room take-up") field(TVSV, "MINOR")
+    field(TTVL, "51") field(TTST, "E-stop / cover open")    field(TTSV, "MAJOR")
+    field(FTVL, "52") field(FTST, "Circuit fault-rm power") field(FTSV, "MAJOR")
+    field(UNSV, "MAJOR")
+}
+
+record(mbbi, "$(P)ERR3:MSG") {
+    field(DTYP, "Raw Soft Channel")
+    field(INP,  "$(P)ERR3 NPP MS")
+    field(ZRVL, "0")  field(ZRST, "OK")
+    field(ONVL, "1")  field(ONST, "Conveyor stalled")       field(ONSV, "MAJOR")
+    field(TWVL, "2")  field(TWST, "Elevator stalled")       field(TWSV, "MAJOR")
+    field(THVL, "3")  field(THST, "Take-up spool stalled")  field(THSV, "MAJOR")
+    field(FRVL, "4")  field(FRST, "Seal not removed")       field(FRSV, "MAJOR")
+    field(FVVL, "5")  field(FVST, "Illegal command")        field(FVSV, "MAJOR")
+    field(SXVL, "6")  field(SXST, "No plate found")         field(SXSV, "MAJOR")
+    field(SVVL, "7")  field(SVST, "Out of tape/tape broke") field(SVSV, "MAJOR")
+    field(EIVL, "8")  field(EIST, "Params not saved")       field(EISV, "MAJOR")
+    field(NIVL, "9")  field(NIST, "Stop pressed")           field(NISV, "MAJOR")
+    field(TEVL, "10") field(TEST, "Seal sensor fault")      field(TESV, "MAJOR")
+    field(ELVL, "20") field(ELST, "<30 seals on supply")    field(ELSV, "MINOR")
+    field(TVVL, "21") field(TVST, "<30 seals room take-up") field(TVSV, "MINOR")
+    field(TTVL, "51") field(TTST, "E-stop / cover open")    field(TTSV, "MAJOR")
+    field(FTVL, "52") field(FTST, "Circuit fault-rm power") field(FTSV, "MAJOR")
+    field(UNSV, "MAJOR")
+}
+
+# 1 if any error code is a fault (anything other than 0 or a tape warning)
+record(calc, "$(P)FAULT") {
+    field(DESC, "Device fault present")
+    field(INPA, "$(P)ERR1 NPP")
+    field(INPB, "$(P)ERR2 NPP")
+    field(INPC, "$(P)ERR3 NPP")
+    field(CALC, "(A#0&&A#20&&A#21)||(B#0&&B#20&&B#21)||(C#0&&C#20&&C#21)")
+    field(HIGH, "1")
+    field(HSV,  "MAJOR")
+}
+
+# 1 if a low-tape warning (codes 20/21) is present
+record(calc, "$(P)TAPE:WARN") {
+    field(DESC, "Low tape warning")
+    field(INPA, "$(P)ERR1 NPP")
+    field(INPB, "$(P)ERR2 NPP")
+    field(INPC, "$(P)ERR3 NPP")
+    field(CALC, "A=20||A=21||B=20||B=21||C=20||C=21")
+    field(HIGH, "1")
+    field(HSV,  "MINOR")
+}
+
+# ===========================================================================
+# Tape remaining (device reports in units of 10 de-seals)
+# ===========================================================================
+
+record(longin, "$(P)TAPE:SUPPLY_RAW") {
+    field(DESC, "Supply tape /10 seals")
+    field(DTYP, "stream")
+    field(INP,  "@xpeel.proto tapeleft($(P)) $(PORT)")
+    field(SCAN, "$(TPOLL=10 second)")
+    field(PINI, "YES")
+}
+
+record(longin, "$(P)TAPE:TAKEUP_RAW") {
+    field(DESC, "Take-up room /10 seals")
+}
+
+record(calc, "$(P)TAPE:SUPPLY") {
+    field(DESC, "De-seals left on supply")
+    field(INPA, "$(P)TAPE:SUPPLY_RAW CP MS")
+    field(CALC, "A*10")
+    field(EGU,  "seals")
+    field(LOW,  "30")
+    field(LSV,  "MINOR")
+    field(LOLO, "10")
+    field(LLSV, "MAJOR")
+}
+
+record(calc, "$(P)TAPE:TAKEUP") {
+    field(DESC, "De-seals room on take-up")
+    field(INPA, "$(P)TAPE:TAKEUP_RAW CP MS")
+    field(CALC, "A*10")
+    field(EGU,  "seals")
+    field(LOW,  "30")
+    field(LSV,  "MINOR")
+    field(LOLO, "10")
+    field(LLSV, "MAJOR")
+}
+
+# ===========================================================================
+# Settings
+# ===========================================================================
+
+record(bo, "$(P)PLATECHECK") {
+    field(DESC, "Check plate before peel")
+    field(DTYP, "stream")
+    field(OUT,  "@xpeel.proto platecheck($(P)) $(PORT)")
+    field(ZNAM, "No")
+    field(ONAM, "Yes")
+}
+
+record(longin, "$(P)SEAL:THRESHOLD_RBV") {
+    field(DESC, "Seal sensor threshold")
+    field(DTYP, "stream")
+    field(INP,  "@xpeel.proto sealstat($(P)) $(PORT)")
+    field(SCAN, "$(TPOLL=10 second)")
+    field(PINI, "YES")
+}
+
+record(longout, "$(P)SEAL:THRESHOLD_HIGHER") {
+    field(DESC, "Set threshold (seal if >)")
+    field(DTYP, "stream")
+    field(OUT,  "@xpeel.proto sealthresh($(P),higher) $(PORT)")
+    field(DRVL, "0")
+    field(DRVH, "999")
+}
+
+record(longout, "$(P)SEAL:THRESHOLD_LOWER") {
+    field(DESC, "Set threshold (seal if <)")
+    field(DTYP, "stream")
+    field(OUT,  "@xpeel.proto sealthresh($(P),lower) $(PORT)")
+    field(DRVL, "0")
+    field(DRVH, "999")
+}
+
+# ===========================================================================
+# Peel
+# ===========================================================================
+
+record(mbbo, "$(P)PEEL:SET") {
+    field(DESC, "Peel parameter set")
+    field(ZRVL, "1") field(ZRST, "-2mm fast")
+    field(ONVL, "2") field(ONST, "-2mm slow")
+    field(TWVL, "3") field(TWST, "Default fast")
+    field(THVL, "4") field(THST, "Default slow")
+    field(FRVL, "5") field(FRST, "+2mm fast")
+    field(FVVL, "6") field(FVST, "+2mm slow")
+    field(SXVL, "7") field(SXST, "+4mm fast")
+    field(SVVL, "8") field(SVST, "+4mm slow")
+    field(EIVL, "9") field(EIST, "Custom")
+    field(VAL,  "2")
+    field(PINI, "YES")
+}
+
+record(mbbo, "$(P)PEEL:ADHERE") {
+    field(DESC, "Tape adhere time")
+    field(ZRVL, "1") field(ZRST, "2.5 s")
+    field(ONVL, "2") field(ONST, "5.0 s")
+    field(TWVL, "3") field(TWST, "7.5 s")
+    field(THVL, "4") field(THST, "10.0 s")
+    field(VAL,  "0")
+    field(PINI, "YES")
+}
+
+record(seq, "$(P)PEEL") {
+    field(DESC, "Peel seal from plate")
+    field(DOL1, "1")
+    field(LNK1, "$(P)BUSY PP")
+    field(FLNK, "$(P)PEEL:IO_")
+}
+record(bo, "$(P)PEEL:IO_") {
+    field(VAL,  "1")
+    field(DTYP, "stream")
+    field(OUT,  "@xpeel.proto peel($(P)) $(PORT)")
+    field(FLNK, "$(P)IDLE_")
+}
+
+# Seal check: SEAL:PRESENT = 1 if the last check found a seal (code 04)
+record(seq, "$(P)SEALCHECK") {
+    field(DESC, "Check for seal on plate")
+    field(DOL1, "1")
+    field(LNK1, "$(P)BUSY PP")
+    field(FLNK, "$(P)SEALCHECK:IO_")
+}
+record(longin, "$(P)SEALCHECK:IO_") {
+    field(DTYP, "stream")
+    field(INP,  "@xpeel.proto sealcheck($(P)) $(PORT)")
+    field(FLNK, "$(P)SEAL:PRESENT")
+}
+record(calc, "$(P)SEAL:PRESENT") {
+    field(DESC, "Seal detected by last check")
+    field(INPA, "$(P)SEALCHECK:IO_ NPP MS")
+    field(FLNK, "$(P)IDLE_")
+    field(CALC, "A=4")
+}
+
+# ===========================================================================
+# Simple motion / maintenance commands
+# ===========================================================================
+
+record(seq, "$(P)RESET") {
+    field(DESC, "Home axes, fresh tape")
+    field(DOL1, "1")
+    field(LNK1, "$(P)BUSY PP")
+    field(FLNK, "$(P)RESET:IO_")
+}
+record(bo, "$(P)RESET:IO_") {
+    field(VAL,  "1")
+    field(DTYP, "stream")
+    field(OUT,  "@xpeel.proto simple($(P),reset) $(PORT)")
+    field(FLNK, "$(P)IDLE_")
+}
+
+record(seq, "$(P)RESTART") {
+    field(DESC, "Power-cycle the peeler")
+    field(DOL1, "1")
+    field(LNK1, "$(P)BUSY PP")
+    field(FLNK, "$(P)RESTART:IO_")
+}
+record(bo, "$(P)RESTART:IO_") {
+    field(VAL,  "1")
+    field(DTYP, "stream")
+    field(OUT,  "@xpeel.proto restart($(P)) $(PORT)")
+    field(FLNK, "$(P)IDLE_")
+}
+
+record(seq, "$(P)CONVEYOR:IN") {
+    field(DESC, "Conveyor in to begin-peel")
+    field(DOL1, "1")
+    field(LNK1, "$(P)BUSY PP")
+    field(FLNK, "$(P)CONVEYOR:IN:IO_")
+}
+record(bo, "$(P)CONVEYOR:IN:IO_") {
+    field(VAL,  "1")
+    field(DTYP, "stream")
+    field(OUT,  "@xpeel.proto simple($(P),movein) $(PORT)")
+    field(FLNK, "$(P)IDLE_")
+}
+
+record(seq, "$(P)CONVEYOR:OUT") {
+    field(DESC, "Conveyor out 7 mm")
+    field(DOL1, "1")
+    field(LNK1, "$(P)BUSY PP")
+    field(FLNK, "$(P)CONVEYOR:OUT:IO_")
+}
+record(bo, "$(P)CONVEYOR:OUT:IO_") {
+    field(VAL,  "1")
+    field(DTYP, "stream")
+    field(OUT,  "@xpeel.proto simple($(P),moveout) $(PORT)")
+    field(FLNK, "$(P)IDLE_")
+}
+
+record(seq, "$(P)ELEVATOR:UP") {
+    field(DESC, "Elevator up 1.5 mm")
+    field(DOL1, "1")
+    field(LNK1, "$(P)BUSY PP")
+    field(FLNK, "$(P)ELEVATOR:UP:IO_")
+}
+record(bo, "$(P)ELEVATOR:UP:IO_") {
+    field(VAL,  "1")
+    field(DTYP, "stream")
+    field(OUT,  "@xpeel.proto simple($(P),moveup) $(PORT)")
+    field(FLNK, "$(P)IDLE_")
+}
+
+record(seq, "$(P)ELEVATOR:DOWN") {
+    field(DESC, "Elevator down to plate")
+    field(DOL1, "1")
+    field(LNK1, "$(P)BUSY PP")
+    field(FLNK, "$(P)ELEVATOR:DOWN:IO_")
+}
+record(bo, "$(P)ELEVATOR:DOWN:IO_") {
+    field(VAL,  "1")
+    field(DTYP, "stream")
+    field(OUT,  "@xpeel.proto simple($(P),movedown) $(PORT)")
+    field(FLNK, "$(P)IDLE_")
+}
+
+record(seq, "$(P)SPOOL:ADVANCE") {
+    field(DESC, "Advance tape 10 mm")
+    field(DOL1, "1")
+    field(LNK1, "$(P)BUSY PP")
+    field(FLNK, "$(P)SPOOL:ADVANCE:IO_")
+}
+record(bo, "$(P)SPOOL:ADVANCE:IO_") {
+    field(VAL,  "1")
+    field(DTYP, "stream")
+    field(OUT,  "@xpeel.proto simple($(P),movespool) $(PORT)")
+    field(FLNK, "$(P)IDLE_")
+}

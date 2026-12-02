@@ -1,0 +1,21 @@
+# RELEASE - paths to external support modules.
+#
+# Edit these for your site. The DLS paths below are examples only:
+# point them at the asyn and StreamDevice builds you actually use.
+SUPPORT = /dls_sw/prod/R7.0.7/support
+
+ASYN   = $(SUPPORT)/asyn/4-41dls2
+STREAM = $(SUPPORT)/streamDevice/2-8-18dls2
+
+# PCRE: required if StreamDevice was built with regex support (it is at DLS;
+# a missing pcre_* symbol at link time means you need this). Use the same
+# PCRE version as the PCRE line in $(STREAM)/configure/RELEASE.
+
+CALC=$(SUPPORT)/calc/3-7-5dls1
+PCRE=$(SUPPORT)/streamDevice/2-8-18dls2/pcre-7_5
+
+
+EPICS_BASE = /dls_sw/epics/R7.0.7/base
+
+# Optional local override (not committed): RELEASE.local
+#-include $(TOP)/configure/RELEASE.local

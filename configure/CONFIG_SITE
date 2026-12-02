@@ -1,0 +1,8 @@
+# Site-specific build options.
+CHECK_RELEASE = YES
+
+# Build for the host only. EPICS base may be configured to cross-compile
+# (e.g. linux-arm_elhf, RTEMS-beatnik at DLS), but asyn/StreamDevice are
+# not built for those targets and the XPeel IOC runs on a Linux PC.
+CROSS_COMPILER_TARGET_ARCHS =
+-include $(TOP)/configure/CONFIG_SITE.local

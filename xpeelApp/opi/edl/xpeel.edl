@@ -1,0 +1,1266 @@
+4 0 1
+beginScreenProperties
+major 4
+minor 0
+release 1
+x 100
+y 100
+w 610
+h 505
+font "arial-medium-r-12.0"
+ctlFont "arial-medium-r-12.0"
+btnFont "arial-medium-r-12.0"
+fgColor index 14
+bgColor index 3
+textColor index 14
+ctlFgColor1 index 25
+ctlFgColor2 index 30
+ctlBgColor1 index 5
+ctlBgColor2 index 3
+topShadowColor index 1
+botShadowColor index 11
+title "XPeel - $(P)"
+showGrid
+snapToGrid
+gridSize 4
+endScreenProperties
+
+# (Rectangle)
+object activeRectangleClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 0
+y 0
+w 610
+h 34
+lineColor index 14
+fill
+fillColor index 4
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 10
+y 7
+w 300
+h 20
+font "arial-bold-r-16.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Azenta Plate Seal Remover"
+}
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 400
+y 9
+w 200
+h 18
+font "arial-medium-r-12.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "$(P)"
+}
+endObjectProperties
+
+# (Rectangle)
+object activeRectangleClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 10
+y 52
+w 285
+h 200
+lineColor index 14
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 18
+y 44
+w 56
+h 16
+font "arial-bold-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+value {
+  "Status"
+}
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 20
+y 66
+w 80
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Comms"
+}
+endObjectProperties
+
+# (Byte)
+object ByteClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 105
+y 67
+w 16
+h 16
+controlPv "$(P)STAT:POLL.SEVR"
+lineColor index 14
+onColor index 20
+offColor index 15
+lineWidth 1
+numBits 1
+endObjectProperties
+
+# (Text Monitor)
+object activeXTextDscClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 130
+y 66
+w 155
+h 18
+controlPv "$(P)STAT:POLL.STAT"
+format "default"
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 16
+bgColor index 10
+limitsFromDb
+nullColor index 40
+useHexPrefix
+newPos
+objType "monitors"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 20
+y 90
+w 80
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Busy"
+}
+endObjectProperties
+
+# (Byte)
+object ByteClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 105
+y 91
+w 16
+h 16
+controlPv "$(P)BUSY"
+lineColor index 14
+onColor index 15
+offColor index 19
+lineWidth 1
+numBits 1
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 20
+y 114
+w 80
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Fault"
+}
+endObjectProperties
+
+# (Byte)
+object ByteClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 105
+y 115
+w 16
+h 16
+controlPv "$(P)FAULT"
+lineColor index 14
+onColor index 20
+offColor index 19
+lineWidth 1
+numBits 1
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 20
+y 138
+w 80
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Firmware"
+}
+endObjectProperties
+
+# (Text Monitor)
+object activeXTextDscClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 105
+y 138
+w 180
+h 18
+controlPv "$(P)VERSION"
+format "default"
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 16
+bgColor index 10
+limitsFromDb
+nullColor index 40
+useHexPrefix
+newPos
+objType "monitors"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 20
+y 162
+w 80
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Error 1"
+}
+endObjectProperties
+
+# (Text Monitor)
+object activeXTextDscClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 105
+y 162
+w 180
+h 18
+controlPv "$(P)ERR1:MSG"
+format "default"
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 16
+fgAlarm
+bgColor index 10
+limitsFromDb
+nullColor index 40
+useHexPrefix
+newPos
+objType "monitors"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 20
+y 186
+w 80
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Error 2"
+}
+endObjectProperties
+
+# (Text Monitor)
+object activeXTextDscClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 105
+y 186
+w 180
+h 18
+controlPv "$(P)ERR2:MSG"
+format "default"
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 16
+fgAlarm
+bgColor index 10
+limitsFromDb
+nullColor index 40
+useHexPrefix
+newPos
+objType "monitors"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 20
+y 210
+w 80
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Error 3"
+}
+endObjectProperties
+
+# (Text Monitor)
+object activeXTextDscClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 105
+y 210
+w 180
+h 18
+controlPv "$(P)ERR3:MSG"
+format "default"
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 16
+fgAlarm
+bgColor index 10
+limitsFromDb
+nullColor index 40
+useHexPrefix
+newPos
+objType "monitors"
+endObjectProperties
+
+# (Rectangle)
+object activeRectangleClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 10
+y 268
+w 285
+h 100
+lineColor index 14
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 18
+y 260
+w 40
+h 16
+font "arial-bold-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+value {
+  "Tape"
+}
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 20
+y 282
+w 120
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Supply left"
+}
+endObjectProperties
+
+# (Text Monitor)
+object activeXTextDscClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 145
+y 282
+w 140
+h 18
+controlPv "$(P)TAPE:SUPPLY"
+format "default"
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 16
+fgAlarm
+bgColor index 10
+limitsFromDb
+nullColor index 40
+useHexPrefix
+showUnits
+newPos
+objType "monitors"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 20
+y 306
+w 120
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Take-up room"
+}
+endObjectProperties
+
+# (Text Monitor)
+object activeXTextDscClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 145
+y 306
+w 140
+h 18
+controlPv "$(P)TAPE:TAKEUP"
+format "default"
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 16
+fgAlarm
+bgColor index 10
+limitsFromDb
+nullColor index 40
+useHexPrefix
+showUnits
+newPos
+objType "monitors"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 20
+y 330
+w 120
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Low tape"
+}
+endObjectProperties
+
+# (Byte)
+object ByteClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 145
+y 331
+w 16
+h 16
+controlPv "$(P)TAPE:WARN"
+lineColor index 14
+onColor index 20
+offColor index 19
+lineWidth 1
+numBits 1
+endObjectProperties
+
+# (Rectangle)
+object activeRectangleClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 10
+y 384
+w 285
+h 112
+lineColor index 14
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 18
+y 376
+w 72
+h 16
+font "arial-bold-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+value {
+  "Settings"
+}
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 20
+y 398
+w 120
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Plate check"
+}
+endObjectProperties
+
+# (Menu Button)
+object activeMenuButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 145
+y 397
+w 140
+h 20
+fgColor index 25
+bgColor index 4
+inconsistentColor index 0
+topShadowColor index 1
+botShadowColor index 11
+controlPv "$(P)PLATECHECK"
+indicatorPv "$(P)PLATECHECK"
+font "arial-medium-r-12.0"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 20
+y 422
+w 120
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Seal threshold"
+}
+endObjectProperties
+
+# (Text Monitor)
+object activeXTextDscClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 145
+y 422
+w 140
+h 18
+controlPv "$(P)SEAL:THRESHOLD_RBV"
+format "default"
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 16
+fgAlarm
+bgColor index 10
+limitsFromDb
+nullColor index 40
+useHexPrefix
+newPos
+objType "monitors"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 20
+y 446
+w 120
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Set (seal if >)"
+}
+endObjectProperties
+
+# (Text Control)
+object activeXTextDscClass
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 145
+y 446
+w 140
+h 18
+controlPv "$(P)SEAL:THRESHOLD_HIGHER"
+format "decimal"
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 25
+bgColor index 5
+editable
+motifWidget
+limitsFromDb
+nullColor index 40
+smartRefresh
+useHexPrefix
+newPos
+objType "controls"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 20
+y 470
+w 120
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Set (seal if <)"
+}
+endObjectProperties
+
+# (Text Control)
+object activeXTextDscClass
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 145
+y 470
+w 140
+h 18
+controlPv "$(P)SEAL:THRESHOLD_LOWER"
+format "decimal"
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 25
+bgColor index 5
+editable
+motifWidget
+limitsFromDb
+nullColor index 40
+smartRefresh
+useHexPrefix
+newPos
+objType "controls"
+endObjectProperties
+
+# (Rectangle)
+object activeRectangleClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 315
+y 52
+w 285
+h 200
+lineColor index 14
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 323
+y 44
+w 40
+h 16
+font "arial-bold-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+value {
+  "Peel"
+}
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 325
+y 66
+w 100
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Parameter set"
+}
+endObjectProperties
+
+# (Menu Button)
+object activeMenuButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 435
+y 65
+w 155
+h 20
+fgColor index 25
+bgColor index 4
+inconsistentColor index 0
+topShadowColor index 1
+botShadowColor index 11
+controlPv "$(P)PEEL:SET"
+indicatorPv "$(P)PEEL:SET"
+font "arial-medium-r-12.0"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 325
+y 92
+w 100
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Adhere time"
+}
+endObjectProperties
+
+# (Menu Button)
+object activeMenuButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 435
+y 91
+w 155
+h 20
+fgColor index 25
+bgColor index 4
+inconsistentColor index 0
+topShadowColor index 1
+botShadowColor index 11
+controlPv "$(P)PEEL:ADHERE"
+indicatorPv "$(P)PEEL:ADHERE"
+font "arial-medium-r-12.0"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 325
+y 135
+w 265
+h 18
+font "arial-bold-r-12.0"
+fontAlign "center"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Busy..."
+}
+endObjectProperties
+
+# (Message Button)
+object activeMessageButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 325
+y 124
+w 265
+h 40
+fgColor index 14
+onColor index 4
+offColor index 4
+topShadowColor index 1
+botShadowColor index 11
+controlPv "$(P)PEEL"
+pressValue "1"
+onLabel "PEEL"
+offLabel "PEEL"
+3d
+font "arial-bold-r-16.0"
+visPv "$(P)BUSY"
+visMin "0"
+visMax "1"
+endObjectProperties
+
+# (Message Button)
+object activeMessageButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 325
+y 176
+w 130
+h 26
+fgColor index 14
+onColor index 4
+offColor index 4
+topShadowColor index 1
+botShadowColor index 11
+controlPv "$(P)SEALCHECK"
+pressValue "1"
+onLabel "Seal check"
+offLabel "Seal check"
+3d
+font "arial-bold-r-12.0"
+visPv "$(P)BUSY"
+visMin "0"
+visMax "1"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 465
+y 180
+w 95
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Seal present"
+}
+endObjectProperties
+
+# (Byte)
+object ByteClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 567
+y 181
+w 16
+h 16
+controlPv "$(P)SEAL:PRESENT"
+lineColor index 14
+onColor index 20
+offColor index 19
+lineWidth 1
+numBits 1
+endObjectProperties
+
+# (Rectangle)
+object activeRectangleClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 315
+y 268
+w 285
+h 228
+lineColor index 14
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 323
+y 260
+w 168
+h 16
+font "arial-bold-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+value {
+  "Motion / maintenance"
+}
+endObjectProperties
+
+# (Message Button)
+object activeMessageButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 325
+y 284
+w 128
+h 26
+fgColor index 14
+onColor index 4
+offColor index 4
+topShadowColor index 1
+botShadowColor index 11
+controlPv "$(P)CONVEYOR:IN"
+pressValue "1"
+onLabel "Conveyor in"
+offLabel "Conveyor in"
+3d
+font "arial-medium-r-12.0"
+visPv "$(P)BUSY"
+visMin "0"
+visMax "1"
+endObjectProperties
+
+# (Message Button)
+object activeMessageButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 462
+y 284
+w 128
+h 26
+fgColor index 14
+onColor index 4
+offColor index 4
+topShadowColor index 1
+botShadowColor index 11
+controlPv "$(P)CONVEYOR:OUT"
+pressValue "1"
+onLabel "Conveyor out"
+offLabel "Conveyor out"
+3d
+font "arial-medium-r-12.0"
+visPv "$(P)BUSY"
+visMin "0"
+visMax "1"
+endObjectProperties
+
+# (Message Button)
+object activeMessageButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 325
+y 318
+w 128
+h 26
+fgColor index 14
+onColor index 4
+offColor index 4
+topShadowColor index 1
+botShadowColor index 11
+controlPv "$(P)ELEVATOR:UP"
+pressValue "1"
+onLabel "Elevator up"
+offLabel "Elevator up"
+3d
+font "arial-medium-r-12.0"
+visPv "$(P)BUSY"
+visMin "0"
+visMax "1"
+endObjectProperties
+
+# (Message Button)
+object activeMessageButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 462
+y 318
+w 128
+h 26
+fgColor index 14
+onColor index 4
+offColor index 4
+topShadowColor index 1
+botShadowColor index 11
+controlPv "$(P)ELEVATOR:DOWN"
+pressValue "1"
+onLabel "Elevator down"
+offLabel "Elevator down"
+3d
+font "arial-medium-r-12.0"
+visPv "$(P)BUSY"
+visMin "0"
+visMax "1"
+endObjectProperties
+
+# (Message Button)
+object activeMessageButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 325
+y 352
+w 128
+h 26
+fgColor index 14
+onColor index 4
+offColor index 4
+topShadowColor index 1
+botShadowColor index 11
+controlPv "$(P)SPOOL:ADVANCE"
+pressValue "1"
+onLabel "Advance tape"
+offLabel "Advance tape"
+3d
+font "arial-medium-r-12.0"
+visPv "$(P)BUSY"
+visMin "0"
+visMax "1"
+endObjectProperties
+
+# (Message Button)
+object activeMessageButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 325
+y 398
+w 128
+h 26
+fgColor index 14
+onColor index 4
+offColor index 4
+topShadowColor index 1
+botShadowColor index 11
+controlPv "$(P)RESET"
+pressValue "1"
+onLabel "Reset"
+offLabel "Reset"
+3d
+font "arial-bold-r-12.0"
+visPv "$(P)BUSY"
+visMin "0"
+visMax "1"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 462
+y 403
+w 128
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Home + fresh tape"
+}
+endObjectProperties
+
+# (Message Button)
+object activeMessageButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 325
+y 432
+w 128
+h 26
+fgColor index 14
+onColor index 4
+offColor index 4
+topShadowColor index 1
+botShadowColor index 11
+controlPv "$(P)RESTART"
+pressValue "1"
+onLabel "Restart unit"
+offLabel "Restart unit"
+3d
+font "arial-bold-r-12.0"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 462
+y 437
+w 128
+h 18
+font "arial-medium-r-12.0"
+fontAlign "left"
+fgColor index 14
+bgColor index 3
+useDisplayBg
+value {
+  "Power-cycles peeler"
+}
+endObjectProperties

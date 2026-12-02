@@ -1,0 +1,127 @@
+# StreamDevice protocol for the Azenta Automated Plate Seal Remover
+# (formerly Brooks / 4titude XPeel).
+#
+# Serial: 9600 baud, 8 data bits, no parity, 1 stop bit, no flow control.
+# (When using a terminal server, set these on the terminal server port.)
+#
+# Command format:  *<cmd>[:<args>]<CR><LF>
+# Device replies:  *ack                       command accepted (not sent by *stat, *version)
+#                  *<data>                    some commands only (*tape:, *seal:, version)
+#                  *ready:EE,EE,EE            command finished; up to 3 error codes
+#
+# Checked against a real unit (firmware 2.11) on 2026-12-02. Behind a
+# telnet-mode terminal server, replies end in CR NUL LF; the InTerminator /
+# ExtraInput settings below absorb that.
+#
+# Every protocol takes one argument, $1 = the PV prefix (e.g. "BL99I-EA-XPEEL-01:"),
+# used to redirect the three error codes in the *ready line into
+# $1ERR1, $1ERR2 and $1ERR3.
+
+OutTerminator = CR LF;
+# Accept LF or CR LF from the device: split on LF, ignore a trailing CR.
+InTerminator  = LF;
+ExtraInput    = Ignore;
+ReplyTimeout  = 5000;
+ReadTimeout   = 200;
+# Allow status polls to wait behind a peel (up to ~2 min) instead of
+# failing with a lock timeout.
+LockTimeout   = 130000;
+
+# ---------------------------------------------------------------------------
+# Status / information (*stat and *version send no *ack; *tapeleft does)
+# ---------------------------------------------------------------------------
+
+# Poll current error status.
+stat {
+    out "*stat";
+    in  "*ready:%(\$1ERR1)d,%(\$1ERR2)d,%(\$1ERR3)d";
+}
+
+# Firmware version (stringin)
+version {
+    out "*version";
+    in  "*%39[^\r]";
+    in  "*ready:%(\$1ERR1)d,%(\$1ERR2)d,%(\$1ERR3)d";
+}
+
+# Tape remaining, in units of 10 de-seals: " *tape:<supply>,<take-up>"
+# (note the leading space). Record value = supply; take-up is redirected.
+# Units whose tape counter isn't set up reply " *tape:," with no numbers:
+# the record then goes INVALID ("unknown"), and the handler below still
+# consumes the *ready line so it can't confuse the next command.
+tapeleft {
+    out "*tapeleft";
+    in  "*ack";
+    in  " *tape:%d,%(\$1TAPE:TAKEUP_RAW)d";
+    in  "*ready:%(\$1ERR1)d,%(\$1ERR2)d,%(\$1ERR3)d";
+    @mismatch { in "*ready:%(\$1ERR1)d,%(\$1ERR2)d,%(\$1ERR3)d"; }
+}
+
+# ---------------------------------------------------------------------------
+# Simple commands: *ack then *ready when the motion is complete
+# Usage: simple($1, <command>)   e.g.  simple(BL99I-EA-XPEEL-01:,reset)
+# ---------------------------------------------------------------------------
+simple {
+    ReplyTimeout = 30000;   # applies to every "in" in this protocol
+    out "*\$2";
+    in  "*ack";
+    in  "*ready:%(\$1ERR1)d,%(\$1ERR2)d,%(\$1ERR3)d";
+}
+
+# Restart (power-cycle): the device reboots, so only the *ack is expected.
+restart {
+    out "*restart";
+    in  "*ack";
+}
+
+# ---------------------------------------------------------------------------
+# Peel
+#   *xpeel:<set><time>
+#   set  = parameter set 1..9 (begin-peel location / speed)
+#   time = adhere time index 1..4 (2.5, 5.0, 7.5, 10.0 s)
+# The set and time come from the mbbo records $1PEEL:SET and $1PEEL:ADHERE.
+# ---------------------------------------------------------------------------
+peel {
+    ReplyTimeout = 120000;   # applies to every "in" in this protocol
+    out "*xpeel:%(\$1PEEL:SET.RVAL)1d%(\$1PEEL:ADHERE.RVAL)1d";
+    in  "*ack";
+    in  "*ready:%(\$1ERR1)d,%(\$1ERR2)d,%(\$1ERR3)d";
+}
+
+# Seal check: record value (longin) = first error code.
+# Code 04 ("seal not removed") means a seal is present.
+sealcheck {
+    ReplyTimeout = 30000;   # applies to every "in" in this protocol
+    out "*sealcheck";
+    in  "*ack";
+    in  "*ready:%d,%(\$1ERR2)d,%(\$1ERR3)d";
+}
+
+# ---------------------------------------------------------------------------
+# Settings
+# ---------------------------------------------------------------------------
+
+# Plate check on/off (bo: 0 = No, 1 = Yes)
+platecheck {
+    out "*platecheck:%{n|y}";
+    in  "*ack";
+    in  "*ready:%(\$1ERR1)d,%(\$1ERR2)d,%(\$1ERR3)d";
+}
+
+# Read seal sensor threshold (longin)
+sealstat {
+    out "*sealstat";
+    in  "*ack";
+    in  "*seal:%d";
+    in  "*ready:%(\$1ERR1)d,%(\$1ERR2)d,%(\$1ERR3)d";
+}
+
+# Set seal-detected threshold (longout, 0..999). The device echoes the new
+# threshold, which goes to $1SEAL:THRESHOLD_RBV.
+#   $2 = higher | lower
+sealthresh {
+    out "*seal\$2:%03d";
+    in  "*ack";
+    in  "*seal:%(\$1SEAL:THRESHOLD_RBV)d";
+    in  "*ready:%(\$1ERR1)d,%(\$1ERR2)d,%(\$1ERR3)d";
+}
